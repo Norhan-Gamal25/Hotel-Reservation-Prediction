@@ -1,0 +1,4 @@
+method,silhouette,davies_bouldin,calinski_harabasz,can_assign_new_records
+"K-Means++ (fit on full dev, labels on subset)",0.2906856664367327,1.1958663694195042,1062.6093784060142,yes (predict)
+K-Means++ (fit on subset only),0.2885258236405035,1.191170839185988,1067.2348391619253,yes (predict)
+Agglomerative Ward (subset),0.23657346414902458,1.4420057904711998,888.4466265621346,no (refit needed)

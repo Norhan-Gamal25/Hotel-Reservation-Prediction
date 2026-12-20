@@ -1,0 +1,233 @@
+{
+  "columns": [
+    {
+      "name": "no_of_adults",
+      "type": "integer",
+      "min": 0,
+      "max": 10,
+      "typical_min": 1.0,
+      "typical_max": 3.0,
+      "default": 2.0,
+      "description": "Number of adults"
+    },
+    {
+      "name": "no_of_children",
+      "type": "integer",
+      "min": 0,
+      "max": 5,
+      "typical_min": 0.0,
+      "typical_max": 2.0,
+      "default": 0.0,
+      "description": "Number of children"
+    },
+    {
+      "name": "no_of_weekend_nights",
+      "type": "integer",
+      "min": 0,
+      "max": 14,
+      "typical_min": 0.0,
+      "typical_max": 2.0,
+      "default": 1.0,
+      "description": "Weekend nights (Sat/Sun)"
+    },
+    {
+      "name": "no_of_week_nights",
+      "type": "integer",
+      "min": 0,
+      "max": 35,
+      "typical_min": 0.0,
+      "typical_max": 6.0,
+      "default": 2.0,
+      "description": "Week nights (Mon-Fri)"
+    },
+    {
+      "name": "type_of_meal_plan",
+      "type": "categorical",
+      "categories": [
+        "Meal Plan 1",
+        "Meal Plan 2",
+        "Meal Plan 3",
+        "Not Selected"
+      ],
+      "default": "Meal Plan 1",
+      "description": "Meal plan"
+    },
+    {
+      "name": "required_car_parking_space",
+      "type": "integer",
+      "min": 0,
+      "max": 1,
+      "typical_min": 0.0,
+      "typical_max": 1.0,
+      "default": 0.0,
+      "description": "Parking required (0/1)"
+    },
+    {
+      "name": "room_type_reserved",
+      "type": "categorical",
+      "categories": [
+        "Room_Type 1",
+        "Room_Type 2",
+        "Room_Type 3",
+        "Room_Type 4",
+        "Room_Type 5",
+        "Room_Type 6",
+        "Room_Type 7"
+      ],
+      "default": "Room_Type 1",
+      "description": "Room type"
+    },
+    {
+      "name": "lead_time",
+      "type": "integer",
+      "min": 0,
+      "max": 800,
+      "typical_min": 0.0,
+      "typical_max": 346.0,
+      "default": 57.5,
+      "description": "Days between booking and arrival"
+    },
+    {
+      "name": "arrival_year",
+      "type": "integer",
+      "min": 2015,
+      "max": 2035,
+      "typical_min": 2017.0,
+      "typical_max": 2018.0,
+      "default": 2018.0,
+      "description": "Arrival year"
+    },
+    {
+      "name": "arrival_month",
+      "type": "integer",
+      "min": 1,
+      "max": 12,
+      "typical_min": 1.0,
+      "typical_max": 12.0,
+      "default": 8.0,
+      "description": "Arrival month (1-12)"
+    },
+    {
+      "name": "arrival_date",
+      "type": "integer",
+      "min": 1,
+      "max": 31,
+      "typical_min": 1.0,
+      "typical_max": 31.0,
+      "default": 16.0,
+      "description": "Arrival day of month"
+    },
+    {
+      "name": "market_segment_type",
+      "type": "categorical",
+      "categories": [
+        "Online",
+        "Offline",
+        "Corporate",
+        "Complementary",
+        "Aviation"
+      ],
+      "default": "Online",
+      "description": "Booking channel / segment"
+    },
+    {
+      "name": "repeated_guest",
+      "type": "integer",
+      "min": 0,
+      "max": 1,
+      "typical_min": 0.0,
+      "typical_max": 1.0,
+      "default": 0.0,
+      "description": "Repeat guest (0/1)"
+    },
+    {
+      "name": "no_of_previous_cancellations",
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "typical_min": 0.0,
+      "typical_max": 0.0,
+      "default": 0.0,
+      "description": "Previous cancellations"
+    },
+    {
+      "name": "no_of_previous_bookings_not_canceled",
+      "type": "integer",
+      "min": 0,
+      "max": 200,
+      "typical_min": 0.0,
+      "typical_max": 4.0,
+      "default": 0.0,
+      "description": "Previous honoured bookings"
+    },
+    {
+      "name": "avg_price_per_room",
+      "type": "float",
+      "min": 0,
+      "max": 1000,
+      "typical_min": 1.0,
+      "typical_max": 207.9,
+      "default": 99.87,
+      "description": "Average price per night (EUR)"
+    },
+    {
+      "name": "no_of_special_requests",
+      "type": "integer",
+      "min": 0,
+      "max": 10,
+      "typical_min": 0.0,
+      "typical_max": 3.0,
+      "default": 0.0,
+      "description": "Number of special requests"
+    }
+  ],
+  "required_for": {
+    "classification": [
+      "no_of_adults",
+      "no_of_children",
+      "no_of_weekend_nights",
+      "no_of_week_nights",
+      "type_of_meal_plan",
+      "required_car_parking_space",
+      "room_type_reserved",
+      "lead_time",
+      "arrival_year",
+      "arrival_month",
+      "arrival_date",
+      "market_segment_type",
+      "repeated_guest",
+      "no_of_previous_cancellations",
+      "no_of_previous_bookings_not_canceled",
+      "avg_price_per_room",
+      "no_of_special_requests"
+    ],
+    "regression": [
+      "no_of_adults",
+      "no_of_children",
+      "no_of_weekend_nights",
+      "no_of_week_nights",
+      "type_of_meal_plan",
+      "required_car_parking_space",
+      "room_type_reserved",
+      "lead_time",
+      "arrival_year",
+      "arrival_month",
+      "arrival_date",
+      "market_segment_type",
+      "repeated_guest",
+      "no_of_previous_cancellations",
+      "no_of_previous_bookings_not_canceled",
+      "no_of_special_requests"
+    ],
+    "clustering": [
+      "lead_time",
+      "no_of_weekend_nights",
+      "no_of_week_nights",
+      "no_of_adults",
+      "no_of_children",
+      "no_of_special_requests",
+      "market_segment_type"
+    ]
+  },
+  "max_missing_fraction_per_row": 0.5
+}

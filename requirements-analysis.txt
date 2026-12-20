@@ -1,0 +1,6 @@
+# Optional dependencies used by the training and explainability notebook.
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+plotly==7.2.0
+matplotlib==3.11.2

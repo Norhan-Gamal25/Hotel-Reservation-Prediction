@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Staywise — Hotel reservation insights</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #718078;
+      --line: #e3e9e4;
+      --paper: #fff;
+      --canvas: #f5f7f4;
+      --green: #176b4a;
+      --green-dark: #10543a;
+      --green-pale: #eaf4ed;
+      --orange: #bb602c;
+      --shadow: 0 16px 48px rgba(28, 54, 41, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100vw - 1180px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.82);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: white; }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .top-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #35a66f; box-shadow: 0 0 0 4px #e8f5ed; }
+
+    main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 54px 0 72px; }
+    .intro { max-width: 720px; margin-bottom: 30px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.055em; font-weight: 740; }
+    .intro-copy { max-width: 620px; margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr); align-items: start; gap: 22px; }
+    .card { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+    .form-card { padding: 26px; }
+    .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
+    .subheading { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .step { flex: 0 0 auto; color: #9aa59f; font-size: 12px; font-weight: 700; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+    .field { min-width: 0; }
+    .field label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 680; }
+    .field input, .field select {
+      width: 100%; height: 43px; padding: 0 12px; border: 1px solid #dfe6e0; border-radius: 9px;
+      background: #fff; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .field input:focus, .field select:focus { border-color: #5d9c7d; box-shadow: 0 0 0 3px #eaf4ed; }
+    .field input::placeholder { color: #a7b0aa; }
+    .field-hint { display: block; min-height: 16px; padding-top: 3px; color: #8a968e; font-size: 10px; }
+
+    .form-options { display: flex; flex-wrap: wrap; align-items: end; gap: 15px; margin-top: 20px; padding-top: 19px; border-top: 1px solid #edf0ed; }
+    .threshold { width: 150px; }
+    .threshold label { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 680; }
+    .threshold input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #dfe6e0; border-radius: 8px; }
+    .check-option { display: flex; align-items: center; gap: 8px; min-height: 38px; color: #526158; font-size: 12px; }
+    .check-option input { width: 15px; height: 15px; accent-color: var(--green); }
+    .submit-row { display: flex; align-items: center; gap: 12px; margin-top: 23px; }
+    .primary-button { min-height: 45px; padding: 0 18px; border: 0; border-radius: 9px; background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: background .15s, transform .15s; }
+    .primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .primary-button:disabled { cursor: wait; opacity: .7; transform: none; }
+    .form-note { color: var(--muted); font-size: 11px; }
+
+    .results-card { min-height: 320px; padding: 23px; position: sticky; top: 20px; }
+    .results-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; }
+    .results-top h2 { font-size: 16px; }
+    .result-tag { padding: 5px 9px; border-radius: 99px; background: #f0f3f0; color: #78847c; font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+    .empty-state { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .empty-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 13px; border-radius: 17px; background: var(--green-pale); color: var(--green); }
+    .empty-icon svg { width: 26px; height: 26px; }
+    .empty-state strong { font-size: 14px; }
+    .empty-state p { max-width: 230px; margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .results-content[hidden], .empty-state[hidden], .error-message[hidden] { display: none; }
+    .error-message { margin: 12px 0; padding: 12px; border: 1px solid #f1d5c7; border-radius: 9px; background: #fff7f2; color: #8e3f20; font-size: 12px; overflow-wrap: anywhere; }
+    .prediction-status { padding: 15px; border-radius: 12px; background: var(--green-pale); }
+    .prediction-status.cancelled { background: #fff1e9; }
+    .status-caption { color: #60766a; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .cancelled .status-caption { color: #986044; }
+    .status-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 3px; }
+    .status-value { font-size: 20px; font-weight: 750; letter-spacing: -.03em; }
+    .status-probability { color: #567465; font-size: 12px; font-weight: 650; }
+    .cancelled .status-probability { color: #986044; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
+    .metric { padding: 13px; border: 1px solid var(--line); border-radius: 11px; }
+    .metric-label { color: var(--muted); font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
+    .metric-value { margin-top: 5px; font-size: 16px; font-weight: 730; letter-spacing: -.025em; }
+    .segment-box { margin-top: 10px; padding: 12px 13px; border-radius: 10px; background: #f7f8f6; }
+    .segment-box .metric-value { font-size: 12px; line-height: 1.45; }
+    .validation-note { margin: 11px 0 0; color: #986044; font-size: 11px; }
+    .footer-note { margin-top: 15px; color: #8a968e; font-size: 10px; line-height: 1.5; }
+
+    .loading { display: inline-flex; align-items: center; gap: 8px; }
+    .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 860px) {
+      main { padding-top: 38px; }
+      .workspace { grid-template-columns: 1fr; }
+      .results-card { position: static; min-height: 0; }
+      .empty-state { min-height: 190px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 62px; padding: 0 18px; }
+      .top-meta { font-size: 11px; }
+      main { width: calc(100% - 32px); padding: 32px 0 48px; }
+      .intro-copy { font-size: 14px; }
+      .form-card { padding: 19px 16px; }
+      .field-grid { grid-template-columns: 1fr; gap: 12px; }
+      .field-hint { min-height: auto; }
+      .form-options { align-items: stretch; }
+      .threshold { width: 100%; }
+      .submit-row { align-items: flex-start; flex-direction: column; }
+      .primary-button { width: 100%; }
+      .results-card { padding: 19px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9.5L12 4l8 5.5V19h-5v-6H9v6H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2.8 10.2 12 3.8l9.2 6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Staywise
+    </div>
+    <div class="top-meta"><span class="live-dot" aria-hidden="true"></span> Prediction service online</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Hotel reservation intelligence</p>
+      <h1>Know the booking<br>before it happens.</h1>
+      <p class="intro-copy">Enter reservation details to estimate cancellation risk, nightly room price, and guest segment.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="form-title">Reservation details</h2>
+            <p class="subheading">Fill in the booking information below.</p>
+          </div>
+          <span class="step">01 / BOOKING</span>
+        </div>
+        <form id="prediction-form">
+          <div id="field-grid" class="field-grid" aria-live="polite">
+            <p class="subheading">Loading reservation fields…</p>
+          </div>
+          <div class="form-options">
+            <div class="threshold">
+              <label for="threshold">Cancellation threshold</label>
+              <input id="threshold" name="threshold" type="number" min="0" max="1" step="0.01" value="0.43">
+            </div>
+            <label class="check-option"><input id="with-clusters" type="checkbox" checked> Include guest segment</label>
+          </div>
+          <div class="submit-row">
+            <button id="submit-button" class="primary-button" type="submit">Generate prediction <span aria-hidden="true">→</span></button>
+            <span class="form-note">Your booking details are processed for this prediction only.</span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card results-card" aria-labelledby="results-title" aria-live="polite">
+        <div class="results-top">
+          <h2 id="results-title">Prediction</h2>
+          <span id="result-tag" class="result-tag">Ready</span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V5m0 14h14M8 15l3-4 3 2 4-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg>
+          </span>
+          <strong>Your insights will appear here</strong>
+          <p>Complete the reservation form and generate a prediction to get started.</p>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+        <div id="results-content" class="results-content" hidden>
+          <div id="status-card" class="prediction-status">
+            <div class="status-caption">Cancellation outlook</div>
+            <div class="status-line">
+              <span id="status-value" class="status-value"></span>
+              <span id="status-probability" class="status-probability"></span>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-label">Estimated nightly rate</div>
+              <div id="price-value" class="metric-value"></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Booking check</div>
+              <div id="validation-value" class="metric-value">Passed</div>
+            </div>
+          </div>
+          <div id="segment-box" class="segment-box">
+            <div class="metric-label">Guest segment</div>
+            <div id="segment-value" class="metric-value"></div>
+          </div>
+          <p id="validation-note" class="validation-note" hidden></p>
+          <p class="footer-note">Estimates are generated by machine-learning models and should be used as decision support.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("prediction-form");
+    const fieldGrid = document.getElementById("field-grid");
+    const button = document.getElementById("submit-button");
+    const emptyState = document.getElementById("empty-state");
+    const resultsContent = document.getElementById("results-content");
+    const errorMessage = document.getElementById("error-message");
+    const resultTag = document.getElementById("result-tag");
+
+    function makeField(column) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "field";
+      const label = document.createElement("label");
+      label.htmlFor = column.name;
+      label.textContent = column.name.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+      wrapper.appendChild(label);
+
+      let input;
+      if (column.categories) {
+        input = document.createElement("select");
+        for (const category of column.categories) {
+          const option = document.createElement("option");
+          option.value = category;
+          option.textContent = category;
+          option.selected = category === column.default;
+          input.appendChild(option);
+        }
+      } else {
+        input = document.createElement("input");
+        input.type = "number";
+        input.step = column.type === "integer" ? "1" : "any";
+        if (column.min !== undefined) input.min = column.min;
+        if (column.max !== undefined) input.max = column.max;
+        input.value = column.type === "integer" ? Math.round(column.default) : column.default;
+      }
+      input.id = column.name;
+      input.name = column.name;
+      input.required = true;
+      wrapper.appendChild(input);
+
+      const hint = document.createElement("span");
+      hint.className = "field-hint";
+      hint.textContent = column.description || "";
+      wrapper.appendChild(hint);
+      return wrapper;
+    }
+
+    async function loadSchema() {
+      const response = await fetch("/schema");
+      if (!response.ok) throw new Error("Could not load reservation fields. Please refresh the page.");
+      const schema = await response.json();
+      fieldGrid.replaceChildren(...schema.columns.map(makeField));
+    }
+
+    function showError(message) {
+      emptyState.hidden = true;
+      resultsContent.hidden = true;
+      errorMessage.textContent = message;
+      errorMessage.hidden = false;
+      resultTag.textContent = "Error";
+    }
+
+    function showPrediction(prediction, report) {
+      errorMessage.hidden = true;
+      emptyState.hidden = true;
+      resultsContent.hidden = false;
+      resultTag.textContent = "Complete";
+
+      const probability = Number(prediction.cancel_probability);
+      const cancelled = prediction.predicted_status === "Canceled";
+      document.getElementById("status-card").classList.toggle("cancelled", cancelled);
+      document.getElementById("status-value").textContent = cancelled ? "At risk" : "Low risk";
+      document.getElementById("status-probability").textContent =
+        `${(probability * 100).toFixed(1)}% cancellation probability`;
+      document.getElementById("price-value").textContent =
+        `€${Number(prediction.predicted_price).toFixed(2)} / night`;
+
+      const rejected = report.n_rejected > 0;
+      document.getElementById("validation-value").textContent = rejected ? "Review" : "Passed";
+      const segmentBox = document.getElementById("segment-box");
+      segmentBox.hidden = !prediction.segment;
+      document.getElementById("segment-value").textContent = prediction.segment || "";
+
+      const notes = prediction.validation_notes || "";
+      const note = document.getElementById("validation-note");
+      note.textContent = notes;
+      note.hidden = !notes;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const record = {};
+      for (const element of fieldGrid.querySelectorAll("input, select")) {
+        record[element.name] = element.tagName === "SELECT" ? element.value : Number(element.value);
+      }
+      const threshold = document.getElementById("threshold").value;
+      const payload = {
+        records: [record],
+        with_clusters: document.getElementById("with-clusters").checked,
+      };
+      if (threshold !== "") payload.threshold = Number(threshold);
+
+      button.disabled = true;
+      button.innerHTML = '<span class="loading"><span class="spinner" aria-hidden="true"></span>Calculating…</span>';
+      errorMessage.hidden = true;
+      resultTag.textContent = "Working";
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json();
+        if (!response.ok) {
+          const detail = typeof body.detail === "string" ? body.detail : "Prediction failed. Check the booking details and try again.";
+          throw new Error(detail);
+        }
+        showPrediction(body.predictions[0], body.report);
+      } catch (error) {
+        showError(error.message || "Unable to reach the prediction service. Please try again.");
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Generate prediction <span aria-hidden="true">→</span>';
+      }
+    });
+
+    loadSchema().catch((error) => {
+      fieldGrid.replaceChildren();
+      showError(error.message);
+    });
+  </script>
+</body>
+</html>

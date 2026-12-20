@@ -1,0 +1,34 @@
+feature,type,psi,ref_mean,cur_mean,status,scenario
+arrival_month,numeric,0.0018187639787218817,7.404763955892488,7.463473466574776,stable,(a) test vs reference
+lead_time,numeric,0.0017152823171748765,85.50499655410061,84.8604410751206,stable,(a) test vs reference
+avg_price_per_room,numeric,0.001500385217596386,103.92490277597331,104.64250043320051,stable,(a) test vs reference
+room_type_reserved,categorical,0.0010755954166973233,,,stable,(a) test vs reference
+no_of_adults,numeric,0.0009537619505382462,1.8421347346657477,1.8528600964851827,stable,(a) test vs reference
+market_segment_type,categorical,0.0009324609449654416,,,stable,(a) test vs reference
+no_of_weekend_nights,numeric,0.0008754430373493817,0.8093986905582357,0.8015161957270848,stable,(a) test vs reference
+no_of_week_nights,numeric,0.0005215118845712755,2.202446588559614,2.200551343900758,stable,(a) test vs reference
+type_of_meal_plan,categorical,0.00032258504083434135,,,stable,(a) test vs reference
+no_of_special_requests,numeric,4.88465665520879e-05,0.6190988973121985,0.6231909028256375,stable,(a) test vs reference
+no_of_children,numeric,0.0,0.10588438011544757,0.10322247113561951,stable,(a) test vs reference
+arrival_month,numeric,1.475703369370544,9.63615428900403,6.930698475366458,ALERT,(b) 2018 vs 2017 arrivals
+avg_price_per_room,numeric,0.2706218378043294,91.72114469578784,106.73614940591557,ALERT,(b) 2018 vs 2017 arrivals
+type_of_meal_plan,categorical,0.25643331946694276,,,ALERT,(b) 2018 vs 2017 arrivals
+market_segment_type,categorical,0.2412726617513714,,,warning,(b) 2018 vs 2017 arrivals
+lead_time,numeric,0.15657616246685832,59.42007292266359,91.05699525389558,warning,(b) 2018 vs 2017 arrivals
+room_type_reserved,categorical,0.1095626364028734,,,warning,(b) 2018 vs 2017 arrivals
+no_of_special_requests,numeric,0.06433616014116023,0.5217808482057187,0.6413961107144357,stable,(b) 2018 vs 2017 arrivals
+no_of_week_nights,numeric,0.035867170672614926,2.091729034734216,2.226216976773489,stable,(b) 2018 vs 2017 arrivals
+no_of_weekend_nights,numeric,0.03327131632607129,0.7100364613317981,0.8292242429333445,stable,(b) 2018 vs 2017 arrivals
+no_of_adults,numeric,0.014342830113501175,1.7593552101324121,1.8628669830736275,stable,(b) 2018 vs 2017 arrivals
+no_of_children,numeric,0.0,0.06028028412363218,0.11521337365591398,stable,(b) 2018 vs 2017 arrivals
+avg_price_per_room,numeric,0.24437194874338997,103.92490277597331,120.73637873783032,warning,(c) simulated market shift
+lead_time,numeric,0.16132102142359547,85.50499655410061,135.78514817367332,warning,(c) simulated market shift
+market_segment_type,categorical,0.0756355720530739,,,stable,(c) simulated market shift
+arrival_month,numeric,0.0018187639787218817,7.404763955892488,7.463473466574776,stable,(c) simulated market shift
+room_type_reserved,categorical,0.0010755954166973233,,,stable,(c) simulated market shift
+no_of_adults,numeric,0.0009537619505382462,1.8421347346657477,1.8528600964851827,stable,(c) simulated market shift
+no_of_weekend_nights,numeric,0.0008754430373493817,0.8093986905582357,0.8015161957270848,stable,(c) simulated market shift
+no_of_week_nights,numeric,0.0005215118845712755,2.202446588559614,2.200551343900758,stable,(c) simulated market shift
+type_of_meal_plan,categorical,0.00032258504083434135,,,stable,(c) simulated market shift
+no_of_special_requests,numeric,4.88465665520879e-05,0.6190988973121985,0.6231909028256375,stable,(c) simulated market shift
+no_of_children,numeric,0.0,0.10588438011544757,0.10322247113561951,stable,(c) simulated market shift

@@ -1,0 +1,45 @@
+,mean_abs_shap
+market_segment_type_Online,6.397098929994206
+total_guests,5.899923418859921
+arrival_weekofyear,4.716164594998512
+room_type_reserved_Room_Type 1,4.283735576285476
+arrival_year,4.210376794666676
+lead_time,4.1823156351543105
+month_cos,3.8846586390994027
+type_of_meal_plan_Meal Plan 2,2.9409671451241013
+month_sin,2.335462062758684
+type_of_meal_plan_Not Selected,2.083399567797245
+log_lead_time,1.60799880526789
+room_type_reserved_Room_Type 6,1.584885720304186
+arrival_date,1.4324339690892958
+booking_month,1.334033680143685
+arrival_month,1.328928719044672
+no_of_adults,1.3095951333257307
+market_segment_type_Offline,1.2928337210780865
+total_nights,1.2750413433235313
+arrival_weekday,0.8113888166445468
+room_type_reserved_Room_Type 4,0.6655084321487447
+type_of_meal_plan_Meal Plan 1,0.5517265369768933
+no_of_special_requests,0.47539839211246454
+weekend_ratio,0.47334304734646115
+required_car_parking_space,0.4432481428864979
+no_of_weekend_nights,0.439506781956011
+no_of_week_nights,0.37569321350055424
+room_type_reserved_Room_Type 2,0.3417147621957711
+no_of_previous_bookings_not_canceled,0.268817127841946
+room_type_reserved_Room_Type 7,0.2595410184417711
+no_of_children,0.18979197704472633
+market_segment_type_Corporate,0.15212896716896523
+room_type_reserved_Room_Type 5,0.1445080684139056
+market_segment_type_Complementary,0.11363557251843069
+repeated_guest,0.0986163648108583
+has_special_request,0.09013052093171141
+is_family,0.07249831368745624
+prev_cancel_ratio,0.01796463047405559
+market_segment_type_Aviation,0.004003479294943385
+no_of_previous_cancellations,0.001425381766027541
+missingindicator_no_of_children,0.0
+missingindicator_is_family,0.0
+missingindicator_total_guests,0.0
+type_of_meal_plan_infrequent_sklearn,0.0
+room_type_reserved_infrequent_sklearn,0.0

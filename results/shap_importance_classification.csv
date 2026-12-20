@@ -1,0 +1,51 @@
+,mean_abs_shap
+lead_time,1.1686475128568163
+no_of_special_requests,0.9796557986978736
+log_lead_time,0.6578174683514874
+market_segment_type_Offline,0.6317298381870009
+avg_price_per_room,0.5585409148575202
+market_segment_type_Online,0.524920231094993
+has_special_request,0.3522925748297049
+price_per_guest,0.23307273559025998
+arrival_weekofyear,0.22342028777390335
+required_car_parking_space,0.19765279850630593
+arrival_month,0.1945910848081248
+booking_month,0.16626517707836075
+total_stay_cost,0.16585916356229058
+arrival_year,0.1202923276456646
+month_cos,0.11225821235414037
+arrival_date,0.10275957801374017
+weekend_ratio,0.10210512150062209
+no_of_week_nights,0.09483476585717934
+no_of_weekend_nights,0.09454875317886414
+month_sin,0.07682887305598635
+arrival_weekday,0.07031011787206504
+total_guests,0.05316295155423102
+no_of_adults,0.04883355730338709
+total_nights,0.048699120918886875
+repeated_guest,0.04131427980164717
+no_of_previous_bookings_not_canceled,0.04066679291849635
+type_of_meal_plan_Meal Plan 1,0.03178132691858792
+type_of_meal_plan_Not Selected,0.02582324887652786
+no_of_children,0.02543253293336871
+room_type_reserved_Room_Type 4,0.02302096918281225
+room_type_reserved_Room_Type 1,0.016679718449105194
+type_of_meal_plan_Meal Plan 2,0.016476963078735852
+missingindicator_price_per_guest,0.012182482731546528
+market_segment_type_Corporate,0.011704690307454307
+is_family,0.00873786571620816
+room_type_reserved_Room_Type 2,0.006443988526288128
+missingindicator_avg_price_per_room,0.006076445142667768
+room_type_reserved_Room_Type 5,0.0053036037833611195
+market_segment_type_Aviation,0.0025363171508272133
+missingindicator_total_stay_cost,0.0021200659169529636
+room_type_reserved_Room_Type 6,0.0019663368076450883
+room_type_reserved_Room_Type 7,0.0016841047675973328
+prev_cancel_ratio,0.0008843786465780972
+market_segment_type_Complementary,0.0005595949463327946
+no_of_previous_cancellations,0.00012241421839771693
+missingindicator_no_of_children,0.0
+missingindicator_total_guests,0.0
+missingindicator_is_family,0.0
+type_of_meal_plan_infrequent_sklearn,0.0
+room_type_reserved_infrequent_sklearn,0.0
